@@ -1,25 +1,38 @@
-# Marble Gunslinger — Showdown at Sundown Canyon
+# HYPERSPHERE: Neon Siege
 
-A mobile-first 3D browser game (single `index.html`, Three.js r160, all procedural geometry).
+A mobile-first 3D action game in a single HTML file (Three.js). It plays like Marble Madness with gunfights: roll a chrome marble along elevated neon skyways, then unfold it into a six-legged gun-walker and tear apart a city you can destroy.
 
 **Play:** https://kloneofsin-collab.github.io/marble-gunslinger/
 
-You're a robot creature that rolls through a sunset desert canyon as a chrome-and-blue marble with glowing orange seams. It splits open and unfolds into a six-legged gunslinger walker with twin revolver gatlings and shoulder blasters.
+## The run
+1. **Skyway Run:** narrow walkways, rail chutes, moving platforms, and a kicker ramp that only a boosted marble can clear.
+2. **Neon District:** a city of towers that break apart floor by floor, plus hover cars that chain-explode, lamps, crates and barriers. Destroy the 2 power cores to drop the city gate.
+3. **Maglev Gauntlet:** turret islands, a narrow beam, a speed gate that only a boosting marble can smash, moving platforms and a barrier wall.
+4. **Core Arena:** the boss OVERSEER-9. Ram its shields as the marble, then aim and fire as the robot. Jump its shockwaves.
 
-- **Marble mode:** fast momentum rolling, boost, jumps. It's armored and takes half damage. Boost off the ramp to clear the canyon gap, smash the Speed Gate, and ram outlaws.
-- **Robot mode:** six-leg walker with auto-aim revolver arms and a shoulder blaster on a 3-second cooldown.
-- Bust 15 outlaws (bandit drones and outlaw turrets) to open Duke's Gate. Then beat **Deadeye Duke**, the outlaw mech. When his shield goes up, boost-ram it as a marble.
+The run has checkpoints all along the way. Objects are solid, and anything you shoot, blast or ram at boost speed breaks into debris and earns points.
 
 ## Controls
-| | Phone | Keyboard / mouse |
-|---|---|---|
-| Move | Left joystick | WASD / arrows |
-| Camera | Drag the right side | Mouse drag, Q / E |
-| Transform | TRANSFORM | F or right-click |
-| Boost (marble) | BOOST/FIRE button | Shift (or J / click) |
-| Fire (robot, hold) | BOOST/FIRE button | J or left click |
-| Shoulder blaster | BLAST | K |
-| Jump | JUMP | Space |
-| Pause | ❚❚ | P / Esc |
+**Desktop**
+- **Mouse:** aim. Click to lock the pointer, or drag if the pointer isn't locked.
+- **Left click or J:** fire, in robot mode.
+- **WASD:** move.
+- **Shift:** boost, in marble mode.
+- **Space:** jump.
+- **F or right-click:** transform.
+- **K or middle-click:** blaster.
+- **Q/E:** turn the camera.
+- **P:** pause.
 
-![Title](title.png) ![Marble](marble-mode.png) ![Robot](robot-shooting.png) ![Mobile](mobile.png)
+**Touch (Android/iOS)**
+- **Left stick:** move.
+- **Right side:** drag to look and aim.
+- **FIRE:** hold to fire and drag the button to aim while shooting, like a twin-stick shooter. Light aim assist only nudges toward enemies that are already near the crosshair.
+- **BOOST, JUMP, TRANSFORM, BLAST:** on-screen buttons.
+
+## Screenshots
+| | |
+|---|---|
+| ![title](title.png) | ![marble](marble-mode.png) |
+| ![robot](robot-shooting.png) | ![city](city-destruction.png) |
+| ![boss](boss-fight.png) | ![mobile](mobile.png) |
