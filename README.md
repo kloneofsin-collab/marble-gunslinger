@@ -7,6 +7,12 @@ A mobile-first 3D action game in a single HTML file (Three.js). It's Marble Madn
 ## The city
 The skyline is made of concrete-grey buildings with shiny, reflective glass windows. Buildings, cars, crates and walls are solid. Shooting, blasting or boost-ramming them breaks them apart: towers crumble one floor at a time, throwing off concrete chunks and glass shards.
 
+## Edges and the sub-level
+- **No background buildings:** the decorative skyline is gone, so the view is open sky, stars and the table itself.
+- **Guardrails:** glowing pinball-style guardrails line nearly every free edge of the table, so it's hard to fall off.
+- **Open drop-offs:** only a few places are left unguarded: the kicker gap, the moving-platform pits and an open beam edge.
+- **Playable lower sub-level:** falling through an open drop-off doesn't cost a life or your checkpoint. You land on a lower deck under the table with its own bumpers and drones. Follow the glowing chevron ramps to climb back up and rejoin the upper track.
+
 ## Pinball mechanics
 - **Plunger launch:** start in the plunger lane. Hold PULL (touch) or Space/Shift (desktop) to draw the plunger, then release to launch. Full power through the spinner is a **SKILL SHOT**.
 - **Pop bumpers** kick the marble around, **slingshots** snap it back, and **spinners** rack up points.
@@ -57,6 +63,7 @@ Checkpoints are placed along the way.
 | ![title](title.png) | ![pinball skyway](pinball-skyway.png) |
 | ![flipper](flipper.png) | ![wrecking ball](wrecking-ball.png) |
 | ![multiball](multiball.png) | ![marble](marble-mode.png) |
-| ![city](city-destruction.png) | ![robot](robot-aiming.png) |
-| ![boss](boss-fight.png) | ![win](win.png) |
+| ![city](city-destruction.png) | ![sub-level](under-layer.png) |
+| ![robot](robot-aiming.png) | ![boss](boss-fight.png) |
+| ![win](win.png) | |
 | ![mobile landscape](mobile.png) | ![mobile portrait](mobile-portrait.png) |
