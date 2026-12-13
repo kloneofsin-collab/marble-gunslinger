@@ -305,20 +305,20 @@ function LX_skelMid(){
  plat(-5,5,-560,-590,-10,-4);plat(-8,8,-590,-612,-4);plat(17,25,-596,-608,-4);plat(-25,-17,-596,-608,-4);plat(-1.5,1.5,-612,-650,-4,-4,{open:["E"]});plat(-10,10,-650,-670,-4);plat(-4,4,-670,-700,-4,-4,{open:["S"]});
  plat(-3.5,3.5,-700,-708,-4,-4,{mv:{amp:6,spd:1.3,ph:0}});plat(-3.5,3.5,-708,-716,-4,-4,{mv:{amp:6,spd:1.3,ph:PI}});plat(-10,10,-716,-745,-4,-4,{open:["N"]});}
 function LX_layout(){const L=LVL;
- plat(-10,10,14,-20,0);
+ plat(-10,10,14,-20,0,0,L===3?{open:['S']}:{});
  if(L===2){plat(-16,16,-20,-80,0);}
- else if(L===3){plat(-8,8,-46,-80,0);LXpad(-9,9,-15,-19.5,[0,12,-34]);}
- else if(L===4){plat(-6,6,-20,-34,0);plat(-10,10,-58,-80,0);LXpad(-5,5,-28,-33,[0,12,-34]);}
- else if(L===5){plat(-3,3,-20,-40,0);plat(-10,10,-62,-80,0);LXpad(-2.5,2.5,-22,-32,[0,0,-34],'boost');LXpad(-2.5,2.5,-35,-39.5,[0,12,-34]);}
- else {plat(-14,14,-20,-44,0);plat(-10,10,-62,-80,0);LXpad(-13,13,-38,-43,[0,11,-30]);}
+ else if(L===3){plat(-8,8,-46,-80,0,0,{open:['N']});LXpad(-9,9,-15,-19.5,[0,12,-34]);}
+ else if(L===4){plat(-6,6,-20,-34,0,0,{open:['S']});plat(-10,10,-58,-80,0,0,{open:['N']});LXpad(-5,5,-28,-33,[0,12,-34]);}
+ else if(L===5){plat(-3,3,-20,-40,0,0,{open:['S']});plat(-10,10,-62,-80,0,0,{open:['N']});LXpad(-2.5,2.5,-22,-32,[0,0,-34],'boost');LXpad(-2.5,2.5,-35,-39.5,[0,12,-34]);}
+ else {plat(-14,14,-20,-44,0,0,{open:['S']});plat(-10,10,-62,-80,0,0,{open:['N']});LXpad(-13,13,-38,-43,[0,11,-30]);}
  LX_skelMid();
  if(L===2){plat(-16,-10,-650,-670,-4);plat(10,16,-650,-670,-4);}
- plat(-6,6,-745,-754,-4);LXpad(-5,5,-748,-753,[0,13,-36]);// S3 tail: jump gap up onto the arena ramp
- plat(-4,4,-780,-802,-4,0,{open:["S"]});
+ plat(-6,6,-745,-754,-4,-4,{open:['S']});LXpad(-5,5,-748,-753,[0,13,-36]);// S3 tail: jump gap up onto the arena ramp
+ plat(-4,4,-780,-802,-4,0,{open:["N","S"]});
  LX_extraPlats();}
 // ---------- pinball element sets ----------
 const LX_BASE={
- bumps:[[-3.5,0,-65],[3.5,0,-69.5],[-1,0,-74.5],[-5,-4,-106],[5,-4,-111],[-4,-4,-210],[4,-4,-218],[0,-4,-601],[2,-4,-727],[-25,0,-836],[25,0,-836],[-10,0,-862],[10,0,-862],[-8,0,-811],[8,0,-811],[-7,-16,-130],[6,-16,-134],[6,-16,-192],[-6,-16,-632],[5,-16,-655],[-3,-16,-702]],
+ bumps:[[-3.5,0,-65],[3.5,0,-69.5],[-6.5,0,-75],[-5,-4,-106],[5,-4,-111],[-4,-4,-210],[4,-4,-218],[-4.5,-4,-603],[4.5,-4,-598],[5.5,-4,-727],[-25,0,-836],[25,0,-836],[-10,0,-862],[10,0,-862],[-8,0,-811],[8,0,-811],[-7,-16,-130],[6,-16,-134],[6,-16,-192],[-6,-16,-632],[5,-16,-655],[-3,-16,-702]],
  slings:[[-9,-74,-4.3,-79.6,0],[9,-74,4.3,-79.6,0],[-9.5,-664,-4.3,-669.5,-4],[9.5,-664,4.3,-669.5,-4],[-20,-822,-26,-830,0],[20,-822,26,-830,0]],
  spin:[[0,-4,-241,3.6],[0,-10,-298,7],[0,-4,-630,2.8],[0,-2.2,-790,7.5]],
  flips:[{x0:-4,x1:4,z0:-152,z1:-159,y:-4,lv:[0,17,-34]},{x0:-1,x1:3,z0:-351,z1:-357,y:-10,lv:[-31,7,0],wreck:1},{x0:-3,x1:1,z0:-436,z1:-442,y:-10,lv:[31,7,0],wreck:1},
@@ -329,7 +329,7 @@ let _lxp=null;
 function LXP(){if(_lxp)return _lxp;const B=LX_BASE,L=LVL;const d={bumps:[],slings:[],spin:[],flips:[],banks:[]};
  if(L===1){d.bumps=[[6,-10,-306],[-6,-10,-345],[6,-10,-380],[-7,-10,-420],[7,-10,-430],[-6,-10,-505],[6,-10,-540],[-18,0,-850],[18,0,-850],[0,0,-876],[8,-16,-110],[-10,-16,-150],[0,-16,-680],[8,-16,-700],[7,-4,-205],[-7,-4,-224],[-12,-10,-470],[12,-10,-400]];}
  else{d.bumps=B.bumps.slice();d.slings=B.slings.slice();d.spin=(L===3?[]:[[0,0,-24,4.6,1]]).concat(B.spin);d.flips=B.flips.slice();d.banks=B.banks.slice();
-  if(L===2){d.bumps.push(...LXring(0,0,-36,5,5.2,true),...LXring(-10,0,-54,3,2.6),...LXring(10,0,-54,3,2.6),...LXring(0,-10,-322,6,6,true),...LXring(-22,-10,-470,5,5,true),...LXring(22,-10,-470,5,5,true),...LXring(0,-5,-392,3,4),[-14,-10,-520],[14,-10,-520],[0,-10,-540]);
+  if(L===2){d.bumps.push(...LXring(0,0,-35,4,5.5,false,PI/4),...LXring(-10,0,-54,3,2.6),...LXring(10,0,-54,3,2.6),...LXring(0,-10,-322,6,6,true),...LXring(-22,-10,-470,5,5,true),...LXring(22,-10,-470,5,5,true),...LXring(0,-5,-392,3,4),[-14,-10,-520],[14,-10,-520],[0,-10,-540]);
    d.slings.push([-9,-310,-4.3,-315.6,-10],[9,-310,4.3,-315.6,-10],[-15,-58,-10.5,-63,0],[15,-58,10.5,-63,0]);
    d.spin.push([0,-5,-382,6],[-22,-10,-452,4],[22,-10,-452,4]);
    d.flips.push({x0:-8,x1:-3,z0:-42,z1:-47,y:0,lv:[3,14,-30]},{x0:3,x1:8,z0:-42,z1:-47,y:0,lv:[-3,14,-30]},{x0:-8,x1:-3,z0:-300,z1:-306,y:-10,lv:[0,12,-28]},{x0:3,x1:8,z0:-300,z1:-306,y:-10,lv:[0,12,-28]},
@@ -338,14 +338,22 @@ function LXP(){if(_lxp)return _lxp;const B=LX_BASE,L=LVL;const d={bumps:[],sling
   else if(L===3){d.bumps.push([-4,-5,-326],[4,-5,-330],[0,-5,-337],[-5,-10,-362],[5,-10,-368],[-5,-10,-380],[5,-10,-386],[-5,-10,-398],[5,-10,-404],[-4,-5,-456],[4,-5,-462],[-14,-10,-300],[14,-10,-300]);d.spin.push([0,-5,-318,5]);}
   else if(L===4){d.bumps.push(...LXring(0,-10,-330,5,4.5,true),...LXring(0,-10,-462,5,4.5,true),[-4,-5,-416],[4,-5,-421],[-8,-10,-520],[8,-10,-520]);d.spin.push([0,-5,-408,5]);}
   else if(L===5){for(let i=0;i<10;i++)d.bumps.push([i%2?4.5:-4.5,-10,-306-12*i]);d.bumps.push([-4,-5,-482],[4,-5,-488],[-12,-10,-520],[12,-10,-520]);}
-  else{d.bumps.push(...LXring(0,0,-30,5,5,true),[-10,0,-26],[10,0,-26],[-10,0,-34],[10,0,-34],...LXring(0,-10,-330,6,5.5,true),...LXring(-8,-10,-470,4,3.5),...LXring(8,-10,-470,4,3.5),[-4,-5,-404],[4,-5,-410],[0,-5,-532]);
+  else{d.bumps.push([-9.5,0,-25],[9.5,0,-25],[-10.5,0,-34],[10.5,0,-34],...LXring(0,-10,-330,6,5.5,true),...LXring(-8,-10,-470,4,3.5),...LXring(8,-10,-470,4,3.5),[-4,-5,-404],[4,-5,-410],[0,-5,-532]);
    d.flips.push({x0:-8,x1:-3,z0:-300,z1:-306,y:-10,lv:[0,12,-28]},{x0:3,x1:8,z0:-300,z1:-306,y:-10,lv:[0,12,-28]},{x0:-3,x1:3,z0:-411,z1:-416,y:-5,lv:[0,9,-24]});}}
  _lxp=d;return d;}
 const _lxS=[];
+// take-off and landing zones of every jump pad (ballistic sim against the real platforms) — kept clear of bumpers, props and solid enemies
+let _lxPZ=null;
+function LXpadZones(){if(_lxPZ)return _lxPZ;_lxPZ=[];
+ for(const p of JP){if(p.kind!=='jump')continue;const cx=(p.x0+p.x1)/2,y0=groundAt(cx,p.zMax-.05,60).h;if(!(y0>-1e9))continue;
+  _lxPZ.push({x0:p.x0,x1:p.x1,za:p.zMax+2,zb:p.zMin-4,y:y0});
+  const z0=p.zMax-1;for(let t=.05;t<3.5;t+=.01){const y=y0+.2+p.v[1]*t-12*t*t,z=z0+p.v[2]*t;if(p.v[1]-24*t>0)continue;const g=groundAt(cx,z,y,.7);if(g.h>-1e9&&y<=g.h){_lxPZ.push({x0:p.x0,x1:p.x1,za:z+5,zb:z-8,y:g.h,land:1});break;}}}
+ return _lxPZ;}
 function LXfree(x,y,z,r,skipPads){// clear of flippers / pads / rollovers / banks / slings / spinners (data-level check)
  const d=LXP(),fl=LVL===1?LX_BASE.flips:d.flips;
  for(const f of fl)if(x>f.x0-r&&x<f.x1+r&&z<f.z0+r&&z>f.z1-r&&Math.abs(y-f.y)<2.5)return false;
  if(!skipPads)for(const p of JP)if(x>p.x0-r&&x<p.x1+r&&z<p.zMax+r&&z>p.zMin-r&&Math.abs(y-p.y0)<3)return false;
+ if(!skipPads)for(const q of LXpadZones())if(x>q.x0-r&&x<q.x1+r&&z<q.za+r&&z>q.zb-r&&Math.abs(y-q.y)<2.5)return false;
  for(const q of LX_ROL)if(Math.hypot(x-q[0],z-q[2])<r+1.2&&Math.abs(y-q[1])<2)return false;
  for(const b of (LVL===1?LX_BASE.banks:d.banks))for(const bx of b[0])if(Math.hypot(x-bx,z-b[2])<r+.9&&Math.abs(y-b[1])<2)return false;
  for(const s of (LVL===1?[]:d.slings)){const ex=s[2]-s[0],ez=s[3]-s[1],l2=ex*ex+ez*ez;const t=clamp(((x-s[0])*ex+(z-s[1])*ez)/l2,0,1);if(Math.hypot(x-s[0]-ex*t,z-s[1]-ez*t)<r+.4&&Math.abs(y-s[4])<2)return false;}
@@ -356,7 +364,7 @@ function LXsolidNear(x,y0,y1,z,r){nearSolids(x,z,r+2,_lxS);for(const s of _lxS){
 const LXB={kept:0,dropped:0};
 function LX_bumps(orig){const extra=LXP().bumps;const out=LVL===1?orig.slice():[];
  for(const b of extra){const [x,y,z]=b;let ok=LXgroundY(x,z,y)!==null&&!LXsolidNear(x,y+.2,y+2.2,z,2.0)&&LXfree(x,y,z,2.2);
-  if(ok)for(const o of out)if(Math.hypot(o[0]-x,o[2]-z)<3.1&&Math.abs(o[1]-y)<2){ok=false;break;}
+  if(ok)for(const o of out)if(Math.hypot(o[0]-x,o[2]-z)<4.0&&Math.abs(o[1]-y)<2){ok=false;break;}
   if(ok){out.push(b);LXB.kept++;}else LXB.dropped++;}
  return out;}
 function LX_slings(orig){return LVL===1?orig:LXP().slings;}
@@ -528,9 +536,10 @@ function kGround(e,tx,tz,dt,vmax,acc){const st=droneSteer(e,tx,e.pos.y,tz);const
 function kFace(e,tx,tz,rate,dt){const a=Math.atan2(tx-e.pos.x,tz-e.pos.z);if(isFinite(a))e.face=angTo(e.face,a,Math.min(1,dt*rate));}
 function kAim(from,pc,lead=0){return _kv.set(pc.x+P.vel.x*lead-from.x,pc.y-from.y,pc.z+P.vel.z*lead-from.z).normalize().clone();}
 function kShoot(from,dir,speed,dmg,mat,geo){const m=new THREE.Mesh(geo||eBulletGeo,mat||ebm);m.position.copy(from);if(geo===KM.boltGeo)m.lookAt(from.clone().add(dir));scene.add(m);shots.push({m,p:m.position,v:dir.clone().normalize().multiplyScalar(speed),dmg,enemy:true,life:3.2});}
-function kRamCheck(e,pc,marble,spd){if(marble&&spd>14&&pc.distanceTo(e.pos)<R+e.r+.4){LXS.ram=true;damageEnemy(e,5);LXS.ram=false;burst(e.pos,12,8);P.vel.x*=-.4;P.vel.z*=-.4;P.vel.y=Math.max(P.vel.y,5);P.grounded=false;flash('RAMMED!',.8);return true;}return false;}
+function kRamCheck(e,pc,marble,spd){if(marble&&spd>14&&pc.distanceTo(e.pos)<R+e.r+.4){LXS.ram=true;damageEnemy(e,5);if(P.padT>0||P.flyT>.2)damageEnemy(e,7);LXS.ram=false;burst(e.pos,12,8);if(P.padT>0||P.flyT>.2){P.vel.x*=.95;P.vel.z*=.95;}else{P.vel.x*=-.4;P.vel.z*=-.4;}P.vel.y=Math.max(P.vel.y,5);P.grounded=false;flash('RAMMED!',.8);return true;}return false;}
 function kContact(e,pc,rad,dmg,knock){const dx=pc.x-e.pos.x,dz=pc.z-e.pos.z;const d=Math.hypot(dx,dz);if(d>=rad+(P.tf<.5?R:1.45)||Math.abs(pc.y-e.pos.y)>2.4)return null;
  const marble=P.mode==='marble'&&P.tf<.3,spd=Math.hypot(P.vel.x,P.vel.z);const u=d||1;
+ if(marble&&spd>14&&(P.padT>0||P.flyT>.2)){if(e.hitCd>0)return null;e.hitCd=.9;LXS.ram=true;damageEnemy(e,12);LXS.ram=false;burst(e.pos,14,9);const sx=Math.sign(dx||1);e.vel.x-=sx*9;e.vel.z+=P.vel.z*.2;P.vel.x*=.95;P.vel.z*=.95;flash('SMASHED THROUGH!',.8);return 'rammed';}// launched marbles (plunger / jump pad / flipper flights) plow through instead of bouncing back
  if(marble&&spd>14){LXS.ram=true;damageEnemy(e,6);LXS.ram=false;burst(e.pos,12,8);P.vel.x=dx/u*10;P.vel.z=dz/u*10;P.vel.y=Math.max(P.vel.y,5);P.grounded=false;e.vel.x-=dx/u*8;e.vel.z-=dz/u*8;flash('RAMMED!',.8);return 'rammed';}
  if(e.hitCd<=0){e.hitCd=.9;hurt(dmg);P.vel.x+=dx/u*knock;P.vel.z+=dz/u*knock;e.vel.x-=dx/u*6;e.vel.z-=dz/u*6;sfx.thump();burst(_kv.set(e.pos.x+dx/u*e.r,e.pos.y,e.pos.z+dz/u*e.r),10,7,[3,.6,.5],.4);return 'hit';}return null;}
 // ----- FX pools: mortar shells, pulse rings -----
@@ -611,18 +620,26 @@ const LX_DSUB=[[0,-16,-112],[0,-16,-190],[-9,-16,-168],[0,-16,-636],[-8,-16,-690
 const LX_TUR=[[-7,0,-42],[6,-4,-124],[-6,-4,-196],[11,-10,-318],[-11,-10,-382],[11,-10,-456],[-11,-10,-525],[-6,-4,-664],[6,-4,-770],[7,0,-74],[-8,-4,-204],[5,-10,-360],[-18.6,-10,-402],[18.6,-10,-470],[-5,-10,-455],[0,-10,-515],[21,-4,-602],[-21,-4,-602],[7,-4,-736],[-6,-4,-732]];
 const LX_TSUB=[[12,-16,-152],[-11,-16,-186],[10,-16,-676]];
 const LXSP={tried:0,placed:0,skipped:0,byKind:{}};
-function kPlace(kind,x,y,z,sub){LXSP.tried++;const tur=!!KTUR[kind],gr=!!KGROUND[kind];const tries=[[0,0],[0,6],[0,-6],[3,0],[-3,0],[0,-10],[0,10]];
+const LX_RELOC=[[-30,-10,-312],[30,-10,-352],[-30,-10,-436],[30,-10,-498],[-32,-10,-522],[32,-10,-322],[-28,-10,-372],[28,-10,-452]];
+function LXinPadLane(px,pz,m=3.5){for(const q of LXpadZones())if(px>q.x0-m&&px<q.x1+m&&pz<q.za+m&&pz>q.zb-m)return true;return false;}
+function kTry(kind,x,y,z,sub,tur,gr){const tries=[[0,0],[0,6],[0,-6],[3,0],[-3,0],[0,-10],[0,10]];
  for(const [ox,oz] of (tur||gr?tries:[[0,0]])){const px=x+ox,pz=z+oz;
-  if(tur||gr){const gy=LXgroundY(px,pz,y);if(gy===null)continue;const g=groundAt(px,pz,y+.5,1.2);if(!!(g.on&&g.on.sub)!==!!sub)continue;
+  if(tur||gr){if(!sub&&(pz>-84||LXinPadLane(px,pz)))continue;const gy=LXgroundY(px,pz,y);if(gy===null)continue;const g=groundAt(px,pz,y+.5,1.2);if(!!(g.on&&g.on.sub)!==!!sub)continue;
    if(tur&&(!LXfree(px,y,pz,2.2)||LXsolidNear(px,y+.1,y+3,pz,1.6)))continue;if(gr&&LXsolidNear(px,y+.1,y+2,pz,.9))continue;}
   const e=KMK[kind](px,y,pz);if(sub)e.sub=true;LXSP.placed++;LXSP.byKind[kind]=(LXSP.byKind[kind]||0)+1;return e;}
- LXSP.skipped++;return null;}
+ return null;}
+// solid ground units / turrets never sit in the plunger lane, the opening decks, the first landing zone, or any jump-pad take-off/landing zone:
+// those get relocated to open spots on the district floor instead of being dropped
+function kPlace(kind,x,y,z,sub){LXSP.tried++;const tur=!!KTUR[kind],gr=!!KGROUND[kind];
+ let e=kTry(kind,x,y,z,sub,tur,gr);
+ if(!e&&!sub&&(tur||gr))for(let k=0;k<LX_RELOC.length&&!e;k++){const r=LX_RELOC[(LXSP.reloc=(LXSP.reloc||0)+1)%LX_RELOC.length];e=kTry(kind,r[0],r[1],r[2],false,tur,gr);if(e)LXSP.moved=(LXSP.moved||0)+1;}
+ if(e)return e;LXSP.skipped++;return null;}
 function LX_spawnEnemies(){KMinit();const L=LVL;
  const plan={2:{d:i=>i%2?'magpulse':'rammer',t:()=>'spinner',x:[['rammer',-12,0,-30],['rammer',12,0,-60],['magpulse',-12,0,-60],['magpulse',0,-10,-400],['rammer',-30,-10,-330],['rammer',30,-10,-420],['spinner',-26,-10,-520],['spinner',26,-10,-300]]},
   3:{d:()=>'shield',t:()=>'sniper',x:[['sniper',20,-10,-540],['sniper',-20,-10,-300],['sniper',-24,-4,-604],['shield',0,-5,-330],['shield',0,-5,-460],['sniper',24,-10,-436]]},
   4:{d:()=>'saw',t:()=>'mortar',x:[['mortar',-24,-10,-330],['mortar',24,-10,-380],['mortar',-24,-10,-500],['saw',0,-5,-418],['saw',-12,-10,-470],['saw',12,-10,-330]]},
   5:{d:()=>'cryo',t:()=>'twin',x:[['twin',-22,-10,-340],['twin',22,-10,-430],['twin',-22,-10,-510],['cryo',0,-5,-484],['cryo',-12,-10,-300],['cryo',12,-10,-540]]},
-  6:{d:i=>i%3===0?'mech':'blink',t:()=>'mech',x:[['mech',-22,-10,-330],['mech',22,-10,-420],['blink',0,-5,-400],['blink',0,-5,-530],['mech',0,-10,-460],['blink',-14,0,-30],['blink',14,0,-30]]}}[L];
+  6:{d:i=>i%4===0?'mech':'blink',t:i=>i%2?'mech':'blink',x:[['mech',-22,-10,-330],['mech',22,-10,-420],['blink',0,-5,-400],['blink',0,-5,-530],['mech',0,-10,-460],['blink',-14,0,-30],['blink',14,0,-30]]}}[L];
  LX_DRN.forEach((p,i)=>kPlace(plan.d(i),p[0],p[1],p[2],false));LX_DSUB.forEach((p,i)=>kPlace(plan.d(i+1),p[0],p[1],p[2],true));
  LX_TUR.forEach((p,i)=>kPlace(plan.t(i),p[0],p[1],p[2],false));LX_TSUB.forEach((p,i)=>kPlace(plan.t(i),p[0],p[1],p[2],true));
  for(const [k,x,y,z] of plan.x)kPlace(k,x,y,z,false);}
@@ -1352,7 +1369,7 @@ function updateEnemies(dt){const pc=playerCenter(new V3());const marble=P.mode==
    if(!isFinite(e.pos.x+e.pos.y+e.pos.z))e.pos.copy(e.home);
    e.mesh.position.copy(e.pos);if(d>2.2)e.mesh.rotation.y=angTo(e.mesh.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*7));e.mesh.rotation.z=Math.sin(G.t*3+e.ph)*.1;
    e.cd-=dt;if(e.active&&e.cd<=0&&d<32){e.cd=2.2+rnd()*1.3;const from=e.pos.clone().add(new V3(0,-.4,0));shootE(from,pc.clone().sub(from).normalize(),20,7);sfx.enemyShot();}
-   if(marble&&spd>14&&pc.distanceTo(e.pos)<R+e.r+.4){damageEnemy(e,5);burst(e.pos,12,8);P.vel.x*=-.4;P.vel.z*=-.4;P.vel.y=Math.max(P.vel.y,5);P.grounded=false;flash('RAMMED!',.8);}
+   if(marble&&spd>14&&pc.distanceTo(e.pos)<R+e.r+.4){damageEnemy(e,5);burst(e.pos,12,8);if(P.padT>0||P.flyT>.2){damageEnemy(e,7);P.vel.x*=.95;P.vel.z*=.95;}else{P.vel.x*=-.4;P.vel.z*=-.4;}P.vel.y=Math.max(P.vel.y,5);P.grounded=false;flash('RAMMED!',.8);}
   }else{e.head.rotation.y=angTo(e.head.rotation.y,Math.atan2(dx,dz),dt*3);
    e.cd-=dt;if(d<34&&Math.abs(pc.y-c.y)<14&&e.cd<=0){e.cd=3+rnd();e.burst=3;e.bt=0;}
    if(e.burst>0){e.bt-=dt;if(e.bt<=0){e.bt=.18;e.burst--;const from=c.clone().add(new V3(Math.sin(e.head.rotation.y)*1.6,0,Math.cos(e.head.rotation.y)*1.6));shootE(from,pc.clone().sub(from).normalize(),24,6);sfx.enemyShot();}}}}}
