@@ -4,12 +4,24 @@ A mobile-first 3D action game in a single HTML file (Three.js). It's Marble Madn
 
 **Play:** https://kloneofsin-collab.github.io/marble-gunslinger/
 
-## Latest update
-- **Softer neon:** bloom and the glowing neon colours are toned down (bloom strength .55 -> .3, exposure 1.1 -> 1.0) so the city is easier on the eyes.
-- **Bumper flash:** every pop bumper hit flashes bright, with a burst of light, an expanding shock ring and a little scale pop, then fades back.
-- **Full-screen landscape:** the game fills the screen edge to edge. A fullscreen button sits next to pause, and tapping it goes fullscreen and locks landscape where the browser allows. Held upright, a phone shows a "Rotate for fullscreen landscape" prompt with a Continue anyway option.
-- **More enemies:** 67 enemies (44 drones, 23 turrets), up from 32 (21 drones, 11 turrets), spread across the skyway, city, gauntlet and sub-level.
-- **Drone glitch fixes:** drones now steer around buildings, rails and props, slide along surfaces and get pushed back out if they end up inside something. Their movement and turning are smoothed and guarded against invalid positions. Two city turrets were moved so they no longer sit inside the scenery.
+## Latest update: 6 levels
+The game now has **six full-length levels** (about 884 m each) with a **Level Select** on the title screen (tap a level to load it; you can also open `?level=N` directly). Every level has its own enemy types, its own boss, more jump pads and more flashing pop bumpers. Level 2 is a giant pinball machine. Best scores and cleared levels are saved on your device.
+
+| # | Level | Enemies (count) | Bumpers | Flippers | Jump pads / boost strips | Boss |
+|---|---|---|---|---|---|---|
+| 1 | **Neon City Siege** | Drones (44), Turrets (23) = 67 | 42 | 6 | 2 / 0 | OVERSEER-9 |
+| 2 | **Mega Pinball Table** | Rammer Spheres (25), Mag-Pulse Drones (26), Spinner Turrets (24) = 75 | 51 | 12 | 5 / 0 | TILT-CORE OVERLORD |
+| 3 | **Skyway Jump Grid** | Shield Walkers (44), Laser Snipers (23) = 67 | 32 | 6 | 7 / 2 | SKY-CARRIER |
+| 4 | **Foundry Reactor** | Saw Rollers (46), Mortar Crabs (22) = 68 | 36 | 6 | 6 / 0 | FOUNDRY JUGGERNAUT |
+| 5 | **Cryo Spire** | Cryo Drones (51), Twin-Rail Turrets (22) = 73 | 33 | 6 | 6 / 3 | CRYO LEVIATHAN |
+| 6 | **Orbital Citadel** | Heavy Siege Mechs (39), Blink Strikers (36) = 75 | 46 | 9 | 7 / 0 | CITADEL OVERLORD |
+
+- **Level 2, Mega Pinball Table:** built like a real machine, with 51 pop bumpers, 12 flippers, 10 slingshots, 6 drop-target banks and 8 spinners. The boss spawns rammer balls.
+- **Boss tricks:** SKY-CARRIER fires a tracking laser, FOUNDRY JUGGERNAUT lobs mortar volleys, CRYO LEVIATHAN sends out frost-orb rings, and CITADEL OVERLORD teleports and fires a ring of bolts.
+- **Earlier updates (still in):** softer neon, flashing pop bumpers (light burst, shock ring and scale pop), full-screen landscape with a rotate prompt and a fullscreen button, and drones that steer around scenery.
+
+### Tests
+`tests/levels.mjs` (Playwright) checks the Level Select, loads all 6 levels with zero console errors, checks length, enemy counts and unique enemy types, bumper flash, no NaN or solid-clipping enemies, and Pixel 7 landscape and portrait behaviour.
 
 ## The city
 The skyline is made of concrete-grey buildings with shiny, reflective glass windows. Buildings, cars, crates and walls are solid. Shooting, blasting or boost-ramming them breaks them apart: towers crumble one floor at a time, throwing off concrete chunks and glass shards.
@@ -34,7 +46,7 @@ The skyline is made of concrete-grey buildings with shiny, reflective glass wind
 - **Marble:** fast and armored (takes half damage). Boost off ramps, smash the Speed Gate and ram anything.
 - **Robot:** six legs, twin pulse gatlings and a shoulder blaster. You aim yourself with a crosshair that turns red over enemies, and can shoot drones, turrets and the city itself.
 
-## The run
+## The run (Level 1)
 1. **Skyway Run:** plunger start, bumpers, lanes, drop targets and flippers over the gaps.
 2. **Neon District:** the grey glass city you can destroy. Flippers launch you through towers. Destroy the 2 power cores to drop the city gate.
 3. **Maglev Gauntlet:** turret islands, a speed gate that only a boosting marble can smash, and a barrier wall.
@@ -67,6 +79,8 @@ Checkpoints are placed along the way.
 ## Screenshots
 | | |
 |---|---|
+| ![level select](level-select.png) | ![level 2 mega pinball table](level2-pinball.png) |
+| ![level 3 skyway jump grid](level3-skyway.png) | ![mobile Pixel 7 landscape, level 2](mobile-v6.png) |
 | ![title](title.png) | ![pinball skyway](pinball-skyway.png) |
 | ![flipper](flipper.png) | ![wrecking ball](wrecking-ball.png) |
 | ![multiball](multiball.png) | ![marble](marble-mode.png) |
