@@ -4,6 +4,13 @@ A mobile-first 3D action game in a single HTML file (Three.js). It's Marble Madn
 
 **Play:** https://kloneofsin-collab.github.io/marble-gunslinger/
 
+## Latest update
+- **Softer neon:** bloom and the glowing neon colours are toned down (bloom strength .55 -> .3, exposure 1.1 -> 1.0) so the city is easier on the eyes.
+- **Bumper flash:** every pop bumper hit flashes bright, with a burst of light, an expanding shock ring and a little scale pop, then fades back.
+- **Full-screen landscape:** the game fills the screen edge to edge. A fullscreen button sits next to pause, and tapping it goes fullscreen and locks landscape where the browser allows. Held upright, a phone shows a "Rotate for fullscreen landscape" prompt with a Continue anyway option.
+- **More enemies:** 67 enemies (44 drones, 23 turrets), up from 32 (21 drones, 11 turrets), spread across the skyway, city, gauntlet and sub-level.
+- **Drone glitch fixes:** drones now steer around buildings, rails and props, slide along surfaces and get pushed back out if they end up inside something. Their movement and turning are smoothed and guarded against invalid positions. Two city turrets were moved so they no longer sit inside the scenery.
+
 ## The city
 The skyline is made of concrete-grey buildings with shiny, reflective glass windows. Buildings, cars, crates and walls are solid. Shooting, blasting or boost-ramming them breaks them apart: towers crumble one floor at a time, throwing off concrete chunks and glass shards.
 
@@ -66,4 +73,5 @@ Checkpoints are placed along the way.
 | ![city](city-destruction.png) | ![sub-level](under-layer.png) |
 | ![robot](robot-aiming.png) | ![boss](boss-fight.png) |
 | ![win](win.png) | |
+| ![bumper flash](bumper-flash.png) | ![rotate prompt](rotate-prompt.png) |
 | ![mobile landscape](mobile.png) | ![mobile portrait](mobile-portrait.png) |
